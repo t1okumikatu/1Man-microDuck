@@ -92,7 +92,14 @@
       <geom type="box" size="0.007 0.007 0.007" mass="0.010" material="mat_cube"/>
     </body>
   </worldbody>
-
+<contact>
+    <exclude body1="base" body2="shoulder_pan"/>
+    <exclude body1="shoulder_pan" body2="upper_arm"/>
+    <exclude body1="upper_arm" body2="forearm"/>
+    <exclude body1="forearm" body2="gripper_base"/>
+    <exclude body1="gripper_base" body2="finger_left"/>
+    <exclude body1="gripper_base" body2="finger_right"/>
+  </contact>
   <actuator>
     <position name="a1_pan"      joint="j1_pan"      kp="1.2" ctrlrange="-2.62 2.62" forcerange="-0.226 0.226"/>
     <position name="a2_shoulder" joint="j2_shoulder" kp="1.2" ctrlrange="-1.57 1.57" forcerange="-0.226 0.226"/>
