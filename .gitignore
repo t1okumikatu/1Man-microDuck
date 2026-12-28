@@ -1,0 +1,4 @@
+*.blend1
+desktop.ini
+__pycache__/
+*.pyc
