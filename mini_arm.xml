@@ -18,7 +18,7 @@
   </asset>
 
   <default>
-    <joint damping="0.025" armature="0.001"/>
+    <joint damping="0.1" armature="0.01"/>
     <geom friction="0.9 0.02 0.001"/>
   </default>
 
