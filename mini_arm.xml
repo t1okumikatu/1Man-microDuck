@@ -1,0 +1,45 @@
+<mujoco model="mini_scs0009_arm">
+  <option timestep="0.01" gravity="0 0 -9.81"/>
+
+  <worldbody>
+    <light pos="0 0 1.0" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="0.5 0.5 0.1" rgba="0.88 0.88 0.88 1"/>
+
+    <!-- Base / 01_base_v4: 直径64mm, 高さ26mm -->
+    <body name="base" pos="0 0 0.013">
+      <geom type="cylinder" size="0.032 0.013" rgba="0.25 0.27 0.30 1"/>
+
+      <!-- Joint 1: Pan (ID:1) -->
+      <body name="shoulder_pan" pos="0 0 0.0235">
+        <joint name="j1_pan" type="hinge" axis="0 0 1" range="-150 150"/>
+        <geom type="box" size="0.014 0.018 0.012" rgba="0.95 0.45 0.10 1"/>
+
+        <!-- Joint 2: Shoulder (ID:2) -->
+        <body name="upper_arm" pos="0 0 0.014">
+          <joint name="j2_shoulder" type="hinge" axis="0 1 0" range="-90 90"/>
+          <geom type="capsule" fromto="0 0 0  0 0 0.07" size="0.008" rgba="0.85 0.87 0.90 1"/>
+
+          <!-- Joint 3: Elbow (ID:3) -->
+          <body name="forearm" pos="0 0 0.07">
+            <joint name="j3_elbow" type="hinge" axis="0 1 0" range="-120 120"/>
+            <geom type="capsule" fromto="0 0 0  0.07 0 0" size="0.007" rgba="0.20 0.65 0.55 1"/>
+
+            <!-- Joint 4: Wrist (ID:4) -->
+            <body name="wrist" pos="0.07 0 0">
+              <joint name="j4_wrist" type="hinge" axis="0 1 0" range="-90 90"/>
+              <geom type="box" pos="0.018 0 0" size="0.018 0.012 0.006" rgba="0.85 0.30 0.30 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- SCS0009 (2.3kg.cm / 300 deg) - 重力で垂れないようkpを調整 -->
+  <actuator>
+    <position name="a1_pan" joint="j1_pan" kp="5.0" ctrlrange="-2.6 2.6"/>
+    <position name="a2_shoulder" joint="j2_shoulder" kp="8.0" ctrlrange="-1.57 1.57"/>
+    <position name="a3_elbow" joint="j3_elbow" kp="6.0" ctrlrange="-2.1 2.1"/>
+    <position name="a4_wrist" joint="j4_wrist" kp="3.0" ctrlrange="-1.57 1.57"/>
+  </actuator>
+</mujoco>
