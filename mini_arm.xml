@@ -28,12 +28,9 @@
     <light pos="-0.3 0.3 0.5" dir="0.5 -0.5 -1" diffuse="0.4 0.4 0.45"/>
     <geom name="floor" type="plane" size="0.5 0.5 0.01" material="mat_floor"/>
 
-    <!-- 土台（2段フランジ付き） -->
-    <body name="base" pos="0 0 0.006">
-      <geom name="base_plate" type="cylinder" size="0.036 0.006" mass="0.05" material="mat_frame"/>
-      <geom name="base_ring"  type="cylinder" pos="0 0 0.010" size="0.026 0.004" mass="0.02" material="mat_alu"/>
-      <geom name="base_ped"   type="cylinder" pos="0 0 0.020" size="0.020 0.006" mass="0.02" material="mat_frame"/>
-
+    <!-- 土台（STL差し替え） -->
+    <body name="base" pos="0 0 0">
+      <geom name="base_stl" type="mesh" mesh="base_mesh" mass="0.05" material="mat_frame"/>
       <!-- 1軸目：旋回（Pan / ID:1）SCS0009 -->
       <body name="shoulder_pan" pos="0 0 0.026">
         <joint name="j1_pan" type="hinge" axis="0 0 1" range="-150 150"/>
