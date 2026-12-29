@@ -28,7 +28,7 @@
     <light pos="-0.3 0.3 0.5" dir="0.5 -0.5 -1" diffuse="0.4 0.4 0.45"/>
     <geom name="floor" type="plane" size="0.5 0.5 0.01" material="mat_floor"/>
 
-    <!-- 土台（STL差し替え） -->
+    <!-- 土台（v7 STL） -->
     <body name="base" pos="0 0 0">
       <geom name="base_stl" type="mesh" mesh="base_mesh" mass="0.05" material="mat_frame"/>
       <!-- 1軸目：旋回（Pan / ID:1）SCS0009 -->
@@ -90,7 +90,8 @@
       <geom type="box" size="0.007 0.007 0.007" mass="0.010" material="mat_cube"/>
     </body>
   </worldbody>
-<contact>
+
+  <contact>
     <exclude body1="base" body2="shoulder_pan"/>
     <exclude body1="shoulder_pan" body2="upper_arm"/>
     <exclude body1="upper_arm" body2="forearm"/>
@@ -98,6 +99,7 @@
     <exclude body1="gripper_base" body2="finger_left"/>
     <exclude body1="gripper_base" body2="finger_right"/>
   </contact>
+
   <actuator>
     <position name="a1_pan"      joint="j1_pan"      kp="1.2" ctrlrange="-2.62 2.62" forcerange="-0.226 0.226"/>
     <position name="a2_shoulder" joint="j2_shoulder" kp="1.2" ctrlrange="-1.57 1.57" forcerange="-0.226 0.226"/>
